@@ -1,4 +1,4 @@
-![BrainHack banner.](/images/brainhack_visual.png)
+<img width="1442" height="881" alt="brainhack_visual" src="https://github.com/user-attachments/assets/18d622ef-adc0-499c-a510-5a3c2e9fe1ae" />
 
 # DSTA BrainHack 2026 TIL-AI Wiki
 
