@@ -26,11 +26,12 @@ If you're attempting to submit from your own local machine, as we recommend you 
 
 **Overview**: Submit your model for evaluation by pushing your Docker image using the `til` command.
 
-Submitting your model is easy, just use the `til` command in your Workbench instance. You'll need to pass in the competition task that you wish to submit, and optionally also the particular tag associated with your image. If one is not provided, the script will default to the `latest` tag.
+Submitting your model is easy, just use the `til submit TASK [TAG]` (tag is optional) command in your Workbench instance. You'll need to pass in the competition task that you wish to submit, and optionally also the particular tag associated with your image. If one is not provided, the script will default to the `latest` tag.
 
 ```Bash
-til submit TEAM_ID [TAG]
-til submit TEAM_ID       # If you didn't tag it.
+# examples
+til submit ae
+til submit nlp best-rag
 ```
 
 > [!NOTE]
