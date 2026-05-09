@@ -1,4 +1,8 @@
-<img width="1442" height="881" alt="brainhack_visual" src="https://github.com/user-attachments/assets/18d622ef-adc0-499c-a510-5a3c2e9fe1ae" />
+<p align="center">
+
+<img height="400" alt="brainhack_visual" src="https://github.com/user-attachments/assets/18d622ef-adc0-499c-a510-5a3c2e9fe1ae" />
+
+</p>
 
 # DSTA BrainHack 2026 TIL-AI Wiki
 
