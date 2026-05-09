@@ -44,7 +44,7 @@ This section gives detailed specifications of each of the four challenges.
 
 Your TIL-AI 2026 mission consists of four challenges across distinct fields of study in artificial intelligence: **automatic speech recognition (ASR)**, **computer vision (CV)**, **natural language processing (NLP)**, and **autonomous exploration (AE)**.
 
-This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1b7ZibDFPb6KShap_jHHVTkh5Bq1b70ZvaQlrE5XiC7k/).
+This document provides the technical specifications for the four challenges. It aims to rigorously define the design and requirements, not to be a first-time guide to the TIL-AI mission for the uninitiated. For a non-technical introduction, take a look at the [Opening Ceremony slides](https://drive.google.com/file/d/1P-2X-fNWr_qwYbElfMFdNCau9nLXrYOd/).
 
 A copy of the input and output formats is provided in the `README.md` file in each model's directory in the [`til-ai/til-26`](https://github.com/til-ai/til-26) template repository. These copies are provided for your convenience; though if there is a conflict in meaning between the copy in `README.md` and the specifications in this document, this document shall take precedence.
 
@@ -429,7 +429,7 @@ Given an observation, your model is expected to produce the next action to take 
 
 ### Gameplay overview
 
-This section provides a technical overview of the TIL-AI 2026 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Opening Ceremony slides](https://docs.google.com/presentation/d/1pvOAG3Ifq1piJnGaXW0PV9WUgiAoWgVu/).
+This section provides a technical overview of the TIL-AI 2026 mission gameplay, and assumes you are already familiar with the concept. Otherwise, take a look at the [Opening Ceremony slides](https://drive.google.com/file/d/1P-2X-fNWr_qwYbElfMFdNCau9nLXrYOd/).
 
 Each team's AE agent navigates a maze-like game map in a high-stakes wargame scenario. The map is structured as a 16x16 grid, to which agents' moves are discretized.
 
