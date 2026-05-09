@@ -100,8 +100,8 @@ Each agent has 6 discrete actions:
 | ----- | ------------ | -------------------------------------------------------------------- |
 | 0     | `FORWARD`    | Move one cell in the direction the agent is facing                   |
 | 1     | `BACKWARD`   | Move one cell opposite to facing direction                           |
-| 2     | `LEFT`       | Move one cell to the left                                            |
-| 3     | `RIGHT`      | Move one cell to the right                                           |
+| 2     | `LEFT`       | Turn 90° counter-clockwise                                           |
+| 3     | `RIGHT`      | Turn 90° clockwise                                                   |
 | 4     | `STAY`       | Do not move                                                          |
 | 5     | `PLACE_BOMB` | Place a bomb at the agent's current cell (requires `team_bombs > 0`) |
 
