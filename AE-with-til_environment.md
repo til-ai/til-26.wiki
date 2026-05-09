@@ -259,7 +259,7 @@ til_environment/
 
 **Agents and teams.** There is exactly one agent per team. Agent IDs are `"agent_0"`, `"agent_1"`, … `"agent_{N-1}"`. Each team also has one base.
 
-**Death and respawn.** When an agent's HP reaches 0 it enters a *frozen* state for `freeze_turns` steps — it stays on the grid but its entire action mask is zeroed. After the freeze it respawns at the same tile at full HP. Agents are never removed from the game; only base destruction or step truncation ends an episode.
+**Death and respawn.** When an agent's HP reaches 0 it enters a *frozen* state for `freeze_turns` steps — it stays on the grid but its entire action mask is zeroed. After the freeze it respawns at the same tile at full HP. Agents are never removed from the game; only step truncation ends an episode.
 
 **Resource economy.** Each team has a shared resource pool (`team_resources`) and bomb stockpile (`team_bombs`). Resources accumulate passively every step at a fixed rate (`base_resource_rate`), and are also collected by stepping on resource tiles. Whenever `team_resources ≥ bomb_cost` the surplus auto-converts into bombs.
 
