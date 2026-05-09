@@ -168,22 +168,22 @@ cfg = OmegaConf.merge(cfg, {"env": {"grid_size": 10, "num_teams": 2}})
 All reward values are in the config under `rewards`. As you may notice, several are left as 0: We do not penalize these actions, but leave them as open options for reward shaping (that is within your own training pipeline, modifying them in hopes of attaining different behaviour).
 
 
-| Key                   | Default | Credited to              | Description                                                                                   |
-| --------------------- | ------- | ------------------------ | --------------------------------------------------------------------------------------------- |
-| `agent_collide_wall`  | 0       | Agent                    | Agent attempts to move into a wall                                                            |
-| `agent_collide_agent` | 0       | Agent                    | Agent attempts to move into another agent                                                     |
-| `collect_mission`     | 5.0     | Agent                    | Agent steps onto a mission tile                                                               |
-| `collect_recon`       | 1.0     | Agent                    | Agent steps onto a recon tile                                                                 |
-| `collect_resource`    | 2.0     | Agent                    | Agent steps onto a resource tile                                                              |
-| `attack_damage`       | 1.0     | Attacker (×damage dealt) | Bomb damages an agent or base; defender receives the equal-and-opposite penalty automatically |
-| `attack_kill`         | 15.0    | Attacker (flat)          | Bomb reduces an agent to 0 HP                                                                 |
-| `destroy_wall`        | 0       | Attacker                 | Bomb destroys a destructible wall                                                             |
-| `destroy_enemy_base`  | 50.0    | Attacker                 | Bomb destroys an enemy base                                                                   |
-| `own_base_destroyed`  | -50.0   | Defending agent          | This agent's base is destroyed                                                                |
-| `step_penalty`        | 0       | Agent                    | Applied every step                                                                            |
-| `stationary_penalty`  | 0       | Agent                    | Agent chose `STAY`                                                                            |
-| `invalid_action`      | 0       | Agent                    | Agent submitted a masked action                                                               |
-| `truncation`          | 0       | Agent                    | Episode ends by step limit                                                                    |
+| Key                   | Default                    | Credited to                   | Description                                                                                   |
+| --------------------- | -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `agent_collide_wall`  | 0                          | Agent                         | Agent attempts to move into a wall                                                            |
+| `agent_collide_agent` | 0                          | Agent                         | Agent attempts to move into another agent                                                     |
+| `collect_mission`     | 5.0                        | Agent                         | Agent steps onto a mission tile                                                               |
+| `collect_recon`       | 1.0                        | Agent                         | Agent steps onto a recon tile                                                                 |
+| `collect_resource`    | 2.0                        | Agent                         | Agent steps onto a resource tile                                                              |
+| `attack_damage`       | 1.0× damage dealt (20 pts) | Attacker (-1.0× for Defender) | Bomb damages an agent or base; defender receives the equal-and-opposite penalty automatically |
+| `attack_kill`         | 15.0                       | Attacker (flat)               | Bomb reduces an agent to 0 HP                                                                 |
+| `destroy_wall`        | 0                          | Attacker                      | Bomb destroys a destructible wall                                                             |
+| `destroy_enemy_base`  | 50.0                       | Attacker                      | Bomb destroys an enemy base                                                                   |
+| `own_base_destroyed`  | -50.0                      | Defending agent               | This agent's base is destroyed                                                                |
+| `step_penalty`        | 0                          | Agent                         | Applied every step                                                                            |
+| `stationary_penalty`  | 0                          | Agent                         | Agent chose `STAY`                                                                            |
+| `invalid_action`      | 0                          | Agent                         | Agent submitted a masked action                                                               |
+| `truncation`          | 0                          | Agent                         | Episode ends by step limit                                                                    |
 
 > **Defenders are penalised automatically.** You do not need a separate config entry. For every `attack_damage` event, the damaged entity's controlling agent receives `-attack_damage × damage_dealt` in the same step.
 
