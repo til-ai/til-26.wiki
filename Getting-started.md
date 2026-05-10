@@ -278,19 +278,24 @@ If you'd like to stick to your favorite local dev tools like Visual Studio Code,
 <details>
 <summary>If, however, you do want to use SSH to access your instance and develop remotely, expand this section to learn how.</summary>
 
-Here's a brief high-level guide on how to use SSH to access your instance. If this feels like insufficient information, then you probably shouldn't be trying to do this!
-1. Create a new SSH public/private key-pair.
+<br/>
+
+NOTE: this guide on how to use SSH to access your instance is going to be brief and high-level. If this feels like insufficient information, then you probably shouldn't be trying to do this!
+
+1. [Set up the Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk) on your local machine.
+2. Create a new SSH public/private key-pair.
    ```bash
    ssh-keygen -t ed25519 -C "TIL-AI 2026"
    ```
-2. Add your generated SSH public key to `~/.ssh/authorized_keys` in your instance.
-3. From your instance, run this command to find your instance's public IP address.
+3. Add your generated SSH public key to `~/.ssh/authorized_keys` in your instance.
+4. From your instance, run this command to find your instance's public IP address.
    ```bash
    curl -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip
    ```
-4. On your local machine, SSH into your instance using its public IP address, using the private key you generated earlier.
+5. On your local machine, SSH into your instance using its public IP address, using the private key you generated earlier.
+   * If your instance is off, you can start it again if you have `gcloud` configured. `gcloud workbench instances start instance-TEAM-ID --location=asia-southeast1-a` (update the location accordingly)
    * Most code editors have extensions that let you develop remotely via SSH; [here's one for VS Code](https://code.visualstudio.com/docs/remote/ssh).
-5. Note that it logs you in as a different user. The CLI (e.g. `.bash_profile`) is set up for the `jupyter` user, and so it is suggested that you run `sudo su -l jupyter` to switch to the `jupyter` user and launch a login shell. You can add this command to your new user's `.profile` such that it will switch immediately on shell startup, and you won't have to think about it anymore.
+6. Note that it logs you in as a different user. The CLI (e.g. `.bash_profile`) is set up for the `jupyter` user, and so it is suggested that you run `sudo su -l jupyter` to switch to the `jupyter` user and launch a login shell. You can add this command to your new user's `.profile` such that it will switch immediately on shell startup, and you won't have to think about it anymore.
 
 By default, the public IP address for your instance is not static, which means you'll likely need to update the IP address each time it shuts off. If you ping `@Tech` on the Discord server, we can set up a static IP address for your instance. 
 
