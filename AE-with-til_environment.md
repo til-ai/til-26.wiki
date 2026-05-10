@@ -34,7 +34,7 @@ pip install -r requirements.txt
 Or, if you prefer [`uv`](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync   # creates .venv and installs all dependencies automatically
+uv sync   # creates .venv and installs all dependencies automatically. goated
 ```
 
 ---
@@ -63,7 +63,7 @@ for agent in env.agent_iter():
     if termination or truncation:
         action = None
     else:
-        # Insert your policy here
+        # Insert your policy here. or dont. like why dont you throw random at it :)
         action = env.action_space(agent).sample()
 
     env.step(action)
@@ -125,7 +125,10 @@ from omegaconf import OmegaConf
 cfg = default_config()
 # override specific values
 cfg = OmegaConf.merge(cfg, {"env": {"grid_size": 10, "num_teams": 2}})
+# but like why. i love writing more config files
 ```
+
+The environment is highly configurable, if you want to explore any ideas, create your own custom reward hooks/events or mutate existing ones, heck even change the environment fundementally for your model training / DP development. Who am I to stop you from trying lots of things out! Not me, probably the time you have. Anyways this ae is quite sandboxable, as long as you acknowledge the default config is what the evaluatons / qualifiers / finals will run. 
 
 ### Key config sections
 
@@ -138,22 +141,22 @@ cfg = OmegaConf.merge(cfg, {"env": {"grid_size": 10, "num_teams": 2}})
 | `num_iters`          | 200     | Maximum steps before truncation                       |
 | `novice`             | `false` | If `true`, fixes the map layout (same every episode)  |
 | `render_mode`        | `null`  | `"human"`, `"rgb_array"`, or `null`                   |
-| `tile_respawn_steps` | 30      | Steps before a collected tile reappears               |
+| `tile_respawn_steps` | 40      | * Max Steps before a collected tile reappears. Note this is randomly generated across the board based on perlin noise! Read the code / til-26-ae README for more info               |
 
 **`entities.agent`**
 
 | Key                     | Default | Description                                    |
 | ----------------------- | ------- | ---------------------------------------------- |
 | `health` / `max_health` | 60      | Agent HP                                       |
-| `freeze_turns`          | 3       | Rounds the agent is frozen after reaching 0 HP |
+| `freeze_turns`          | 3       | Iterations the agent is frozen after reaching 0 HP |
 
 **`entities.bomb`**
 
 | Key            | Default | Description                   |
 | -------------- | ------- | ----------------------------- |
 | `attack`       | 20.0    | Damage per blast cell         |
-| `blast_radius` | 2       | Manhattan radius of explosion |
-| `timer`        | 4       | Rounds until detonation       |
+| `blast_radius` | 2       | Radius of explosion |
+| `timer`        | 4       | Steps until detonation       |
 
 **`resources`**
 
@@ -170,7 +173,7 @@ All reward values are in the config under `rewards`. As you may notice, several 
 
 | Key                   | Default                    | Credited to                   | Description                                                                                   |
 | --------------------- | -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `agent_collide_wall`  | 0                          | Agent                         | Agent attempts to move into a wall                                                            |
+| `agent_collide_wall`  | 0                          | Agent                         | Agent attempts to move into a wall                                                           |
 | `agent_collide_agent` | 0                          | Agent                         | Agent attempts to move into another agent                                                     |
 | `collect_mission`     | 5.0                        | Agent                         | Agent steps onto a mission tile                                                               |
 | `collect_recon`       | 1.0                        | Agent                         | Agent steps onto a recon tile                                                                 |
@@ -183,7 +186,6 @@ All reward values are in the config under `rewards`. As you may notice, several 
 | `step_penalty`        | 0                          | Agent                         | Applied every step                                                                            |
 | `stationary_penalty`  | 0                          | Agent                         | Agent chose `STAY`                                                                            |
 | `invalid_action`      | 0                          | Agent                         | Agent submitted a masked action                                                               |
-| `truncation`          | 0                          | Agent                         | Episode ends by step limit                                                                    |
 
 > **Defenders are penalised automatically.** You do not need a separate config entry. For every `attack_damage` event, the damaged entity's controlling agent receives `-attack_damage × damage_dealt` in the same step.
 
@@ -239,7 +241,7 @@ til_environment/
 ├── renderer.py            # Pygame renderer; HUD, replay recording
 ├── flatten_dict.py        # FlattenDictWrapper — flattens obs dict to 1-D array
 ├── helpers.py             # Miscellaneous utilities
-├── test.py                # Interactive harness: launch with `uv run python -m til_environment.test`
+├── play.py                # Interactive harness: launch with `uv run python -m til_environment.play`
 │
 ├── entities/
 │   ├── base.py            # Entity base class (entity_id, team, position, alive)
@@ -259,10 +261,10 @@ til_environment/
 
 **Agents and teams.** There is exactly one agent per team. Agent IDs are `"agent_0"`, `"agent_1"`, … `"agent_{N-1}"`. Each team also has one base.
 
-**Death and respawn.** When an agent's HP reaches 0 it enters a *frozen* state for `freeze_turns` steps — it stays on the grid but its entire action mask is zeroed. After the freeze it respawns at the same tile at full HP. Agents are never removed from the game; only step truncation ends an episode.
+**Death and respawn.** When an agent's HP reaches 0 it enters a *frozen* state for 3 steps — it stays on the grid but its entire action mask is zeroed. After the freeze it respawns at the same tile at full HP. Agents are never removed from the game; only step truncation ends an episode.
 
-**Resource economy.** Each team has a shared resource pool (`team_resources`) and bomb stockpile (`team_bombs`). Resources accumulate passively every step at a fixed rate (`base_resource_rate`), and are also collected by stepping on resource tiles. Whenever `team_resources ≥ bomb_cost` the surplus auto-converts into bombs.
+**Resource economy.** Each team has a shared resource pool (`team_resources`) and bomb stockpile (`team_bombs`). Resources accumulate passively every step at a fixed rate (`0.1`), and are also collected by stepping on resource tiles (`0.5`). Whenever `team_resources ≥ 1.5` the surplus auto-converts into bombs.
 
-**Bombs.** A placed bomb counts down for `timer` steps then detonates in a cross-shaped blast of Manhattan radius `blast_radius`. The blast damages agents, bases, and destroys destructible walls in range. Structural (maze) walls block the blast.
+**Bombs.** A placed bomb counts down for `timer` steps then detonates in a cross-shaped blast of square radius `2` (so 2 + 1 + 2, where 1 is the center where the bomb is place). The blast damages agents, bases, and destroys destructible walls in range. Indestructible walls block the blast.
 
 **Observation channels.** The viewcone tensor has 25 channels encoding visibility, wall edges (structural and destructible, per direction), tile types, ally/enemy entities, bomb presence and timers, and HP levels. Once more, see [`observation.py`](til-26-ae/til_environment/observation.py) (`ViewChannel` enum) for the full list.
