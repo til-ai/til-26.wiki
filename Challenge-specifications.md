@@ -467,16 +467,25 @@ The input is sent via a POST request to the `/ae` route on port `5005`. It is a 
   "instances": [
     {
       "observation": {
-        "viewcone": [[0, 0, ..., 0], [0, 0, ..., 0], ... , [0, 0, ..., 0]],
+        "agent_viewcone": [[[0, ...], ...], ...],
+        "base_viewcone": [[[0, ...], ...], ...],
         "direction": 0,
         "location": [0, 0],
-        "scout": 0,
-        "step": 0
+        "base_location": [0, 0],
+        "health": [60.0],
+        "frozen_ticks": 0,
+        "base_health": [100.0],
+        "team_resources": [0.0],
+        "team_bombs": 0,
+        "step": 0,
+        "action_mask": [1, 1, 1, 1, 1, 0]
       }
     }
   ]
 }
 ```
+
+`agent_viewcone` is a `7 × 5 × 25` float32 array (rows × cols × channels) oriented relative to the agent's facing direction. `base_viewcone` is a `5 × 5 × 25` float32 array centered on the team base.
 
 The observation is a representation of the inputs the agent senses in its environment. See the [observation space specifications](#observation-space) to learn how to interpret the observation.
 
