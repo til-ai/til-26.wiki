@@ -177,7 +177,15 @@ Your output is expected to contain the following values:
 
 All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image.
 
-NOTE: this is known as an LTWH bounding box. Various CV systems (e.g. YOLO), output subtly different bounding boxes (e.g. XYWH), that need to be converted into this format.
+NOTE: this is known as an LTWH bounding box. Various CV systems (e.g. YOLO), output subtly different bounding boxes (e.g. XYWH), that need to be converted into this format. e.g.
+
+```python
+from ultralytics.utils.ops import xywh2ltwh
+from ultralytics import YOLO
+model = YOLO("./best.pt")
+result = model.predict(...)
+boxes = xywh2ltwh(result.boxes.xywh.cpu().numpy()).tolist()
+```
 
 ### Target list
 | Category index | Object type         |
