@@ -454,7 +454,7 @@ For the Advanced track, the map used in the environment will vary for each match
 
 ### Scoring
 
-For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by a max score of 500.
+For the automated evaluation, the score returned will be a sum of all rewards attained by the agent during evaluation, divided by the number of rounds, then divided by a max score of 1000.
 
 <details>
 
