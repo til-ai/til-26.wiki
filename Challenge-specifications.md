@@ -171,11 +171,13 @@ The $k$-th element of `predictions` must be the prediction corresponding to the 
 Your CV challenge is to detect and classify objects in an image. Given an image, your model is expected to produce the bounding box and predicted category of every occurrence of an object belonging to a category in the [target list](#target-list). Each scene may contain zero or more targets.
 
 Your output is expected to contain the following values:
-* $(x, y)$: The coordinates in pixels of the top-left corner of the predicted bounding box. $x$ is the horizontal coordinate and $y$ Is the vertical.
+* $(l, t)$: The coordinates in pixels of the top-left corner of the predicted bounding box. $l$ is the horizontal coordinate and $t$ Is the vertical.
 * $(w, h)$: The width and height in pixels of the predicted bounding box
 * `category_id`: The index of the predicted category in the target list
 
 All bounding box coordinates should be zero-indexed; that is, $(x, y) = (0, 0)$ means the top-left corner of the bounding box is at the top-left corner of the image.
+
+NOTE: this is known as an LTWH bounding box. Various CV systems (e.g. YOLO), output subtly different bounding boxes (e.g. XYWH), that need to be converted into this format.
 
 ### Target list
 | Category index | Object type         |
@@ -238,7 +240,7 @@ Your route handler function must return a `dict` with this structure:
     "predictions": [
         [
             {
-                "bbox": [x, y, w, h],
+                "bbox": [l, t, w, h],
                 "category_id": category_id
             },
             ...
@@ -248,7 +250,7 @@ Your route handler function must return a `dict` with this structure:
 }
 ```
 
-where `x`, `y`, `w`, `h`, and `category_id` are defined as above.
+where `l`, `t`, `w`, `h`, and `category_id` are defined as above.
 
 If your model detects no objects in a scene, your handler should output an empty list for that scene.
 
