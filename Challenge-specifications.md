@@ -356,9 +356,20 @@ Questions are categorized into 5 levels, and those for the Advanced track will b
 
 ### Scoring
 
-The scoring system for your NLP model is based on [Bulian et al., 2022](https://arxiv.org/abs/2202.07654). In brief, answerable questions are evaluated using a version of [ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base) fine-tuned for determining answer equivalence from `(question, reference, candidate)` triples. The answer is marked correct if the model returns a probability of answer equivalence above the set threshold (0.5).
+First, the top 3 returned document IDs are checked for overlap with the document within which the information is contained. If none of the documents match the target document id, retrieval is considered to be unsuccessful, and a score of `0` is assigned for the test case.
 
-For Advanced teams, unanswerable questions are expected to return an empty string. If an empty string is returned when not appropriate, or a non-empty string returned when an empty one is expected, that is marked wrong.
+Correctness of generated answers is verified using a procedure adapted from [Bulian et al., 2022](https://arxiv.org/abs/2202.07654). In brief, answerable questions are evaluated using a version of [ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base) fine-tuned for determining answer equivalence from `(question, reference, candidate)` triples. Candidate answers are first pre-processed, removing all non-printable characters, and then truncating them to a maximum length of 64 tokens. The answer is marked correct if the model returns a probability of answer equivalence above the set threshold (0.9).
+
+If retrieval is successful but the submitted candidate answer is not considered equivalent to the reference, you are given `0.4` score (i.e. 40%) for successful retrieval.
+
+For Advanced teams, there are also three additional categories of questions:
+* L3 questions are answerable, and require combining information from multiple documents. If any of the required documents are present in the returned `documents` list, that is counted as a successful retrieval.
+* L4 questions are unanswerable, and have no corpus reference. As such, an empty `answer` string and empty list of `documents` is expected to be returned.
+* L5 questions are unanswerable, but have a corpus reference from which a false premise is drawn. As such, an empty `answer` string and a non-empty list of `documents` is expected to be returned. 
+ 
+If an empty `answer` string or `documents` list is returned when not appropriate, or a non-empty `answer` string or `documents` list returned when an empty one is expected, those cases will be scored as wrong.
+
+
 
 See the implementation in the [`test_nlp.py`](https://github.com/til-ai/til-26/blob/main/test/test_nlp.py) script for details.
 
@@ -388,7 +399,7 @@ This is expected to be parsed by your NLP RAG QA system to be used as context fo
 
 ```JSON
 {
-  "predictions": ["loaded"]
+  "predictions": [{"status": "loaded"}]
 }
 ```
 
@@ -418,14 +429,14 @@ Your route handler function must return a `dict` with this structure:
 ```Python
 {
     "predictions": [
-        "Answer one.",
-        "Answer two.",
+        {"documents": ["DOC-0001"], "answer": "Answer one."},
+        {"documents": ["DOC-0001"], "answer": "Answer two."},
         ...
     ]
 }
 ```
 
-where each string in `predictions` is the predicted NLP answer for the corresponding question.
+where each item in `predictions` corresponds to the relevant document IDs and the predicted NLP answer for the corresponding question.
 
 The $k$-th element of `predictions` must be the prediction corresponding to the $k$-th element of `instances` for all $1 \le k \le n$, where n is the number of input instances. The length of `predictions` must equal that of `instances`.
 
