@@ -57,15 +57,15 @@ The interfaces for your servers will remain broadly unchanged throughout Qualifi
 
 Below are the hardware specifications of the machines on which your models will run.
 
-|                          | Qualifiers                         | Semifinals and Finals                            |
-| ------------------------ | ---------------------------------- | ------------------------------------------------ |
-| **Machine type**         | Virtual                            | Physical                                         |
-| **CPU**                  | Intel CPU with 8 logical CPU cores | TBC                                              |
-| **RAM**                  | 30 GB                              | 32 GB                                            |
-| **GPU**                  | Nvidia Tesla T4 with 16 GB VRAM    | TBC, will be Nvidia 5xxx series with >16 GB VRAM |
-| **Disk space**           | 350 GB, excluding 150 GB boot disk | 1 TB                                             |
-| **Operating system**     | Debian 11                          | Ubuntu 24.04 LTS                                 |
-| **CUDA Toolkit version** | 13.0*                              | 13.0                                             |
+|                          | Qualifiers                         | Semifinals and Finals          |
+| ------------------------ | ---------------------------------- | ------------------------------ |
+| **Machine type**         | Virtual                            | Physical                       |
+| **CPU**                  | Intel CPU with 8 logical CPU cores | Intel Core Ultra 7 265k        |
+| **RAM**                  | 30 GB                              | 32 GB                          |
+| **GPU**                  | Nvidia Tesla T4 with 16 GB VRAM    | NVIDIA RTX 5070 Ti (16GB VRAM) |
+| **Disk space**           | 350 GB, excluding 150 GB boot disk | 1 TB                           |
+| **Operating system**     | Debian 11                          | Ubuntu 24.04 LTS               |
+| **CUDA Toolkit version** | 13.0*                              | 13.0                           |
 
 \* This is achieved using [NVIDIA Forward Compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html) for NVIDIA data center graphics cards. It actually has drivers for CUDA 12.4 installed, but also `cuda-compat-13-0` so the driver can be recognized and used by programs compiled up to CUDA 13.0 (e.g. ordinary builds of PyTorch).
 
