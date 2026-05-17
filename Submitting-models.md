@@ -52,7 +52,18 @@ The one exception is if you prefer to train your models on your local machine, i
 
 You need to tag your Docker image with your team's Google Artifact Registry repository URI (as well as the image ref `name:tag`), which is of the format `asia-southeast1-docker.pkg.dev/til-ai-2026/repo-til-26-TEAM_ID`.
 
-First, you'll have to make sure Docker is able to push to your team's Artifact Registry repository. Run the `gcloud auth print-access-token` command from your Workbench instance, and use that to run `docker login -u oauth2accesstoken -p YOUR_ACCESS_TOKEN_HERE https://asia-southeast1-docker.pkg.dev` from your local machine. Refer to the docs on [configuring Docker authentication to Artifact Registry](https://cloud.google.com/artifact-registry/docs/docker/authentication#token) for details. 
+First, you'll have to make sure Docker is able to push to your team's Artifact Registry repository. You can do this using service account impersonation:
+
+```bash
+gcloud config set auth/impersonate_service_account svc-TEAM-ID@til-ai-2026.iam.gserviceaccount.com
+gcloud auth configure-docker -q asia-southeast1-docker.pkg.dev
+```
+
+Then you should be able to push your image to Artifact Registry:
+
+```bash
+docker push asia-southeast1-docker.pkg.dev/til-ai-2026/repo-til-26-TEAM_ID/TEAM_ID-TASK:TAG
+```
 
 Here are the flags you need to pass to `gcloud ai models upload`:
 * `--region`: `asia-southeast1`
@@ -63,13 +74,20 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the input and output format.
 * `--version-aliases`: `default`
 
-To submit locally, you can use service account impersonation:
+To submit locally, you also need to be using service account impersonation, but once you run the `gcloud config set aut/impersonate_service_account` command, you should be set:
 ```bash
-gcloud config set auth/impersonate_service_account svc-TEAM-ID@til-ai-2026.iam.gserviceaccount.com
 gcloud ai models upload ...
 ```
 
-Alternatively, you can use the same access token you generated earlier to authenticate requests from your local `gcloud` client by writing them to a file and passing in the `--access-token-file your/access/token/file` CLI argument to your `gcloud ai models upload` command. 
+<details>
+
+<summary>There is another way involving generating an access token and using that for authentication. Instructions for that are reproduced here, but it's more complicated and so less useful for most teams.</summary>
+
+Run the `gcloud auth print-access-token` command from your Workbench instance, and use that to run `docker login -u oauth2accesstoken -p YOUR_ACCESS_TOKEN_HERE https://asia-southeast1-docker.pkg.dev` from your local machine. Refer to the docs on [configuring Docker authentication to Artifact Registry](https://cloud.google.com/artifact-registry/docs/docker/authentication#token) for details. 
+
+You can use the same access token you generated earlier to authenticate requests from your local `gcloud` client by writing them to a file and passing in the `--access-token-file your/access/token/file` CLI argument to your `gcloud ai models upload` command. 
+
+</details>
 
 ## Further reading
 
