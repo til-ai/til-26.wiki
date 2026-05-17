@@ -134,29 +134,29 @@ The environment is highly configurable, if you want to explore any ideas, create
 
 **`env`**
 
-| Key                  | Default | Description                                           |
-| -------------------- | ------- | ----------------------------------------------------- |
-| `grid_size`          | 16      | Grid side length                                      |
-| `num_teams`          | 6       | Number of competing teams (one agent + one base each) |
-| `num_iters`          | 200     | Maximum steps before truncation                       |
-| `novice`             | `false` | If `true`, fixes the map layout (same every episode)  |
-| `render_mode`        | `null`  | `"human"`, `"rgb_array"`, or `null`                   |
-| `tile_respawn_steps` | 40      | * Max Steps before a collected tile reappears. Note this is randomly generated across the board based on perlin noise! Read the code / til-26-ae README for more info               |
+| Key                  | Default | Description                                                                                                                                                           |
+| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grid_size`          | 16      | Grid side length                                                                                                                                                      |
+| `num_teams`          | 6       | Number of competing teams (one agent + one base each)                                                                                                                 |
+| `num_iters`          | 200     | Maximum steps before truncation                                                                                                                                       |
+| `novice`             | `false` | If `true`, fixes the map layout (same every episode)                                                                                                                  |
+| `render_mode`        | `null`  | `"human"`, `"rgb_array"`, or `null`                                                                                                                                   |
+| `tile_respawn_steps` | 40      | * Max Steps before a collected tile reappears. Note this is randomly generated across the board based on perlin noise! Read the code / til-26-ae README for more info |
 
 **`entities.agent`**
 
-| Key                     | Default | Description                                    |
-| ----------------------- | ------- | ---------------------------------------------- |
-| `health` / `max_health` | 60      | Agent HP                                       |
+| Key                     | Default | Description                                        |
+| ----------------------- | ------- | -------------------------------------------------- |
+| `health` / `max_health` | 60      | Agent HP                                           |
 | `freeze_turns`          | 3       | Iterations the agent is frozen after reaching 0 HP |
 
 **`entities.bomb`**
 
-| Key            | Default | Description                   |
-| -------------- | ------- | ----------------------------- |
-| `attack`       | 20.0    | Damage per blast cell         |
-| `blast_radius` | 2       | Radius of explosion |
-| `timer`        | 4       | Steps until detonation       |
+| Key            | Default | Description            |
+| -------------- | ------- | ---------------------- |
+| `attack`       | 20.0    | Damage per blast cell  |
+| `blast_radius` | 2       | Radius of explosion    |
+| `timer`        | 4       | Steps until detonation |
 
 **`resources`**
 
@@ -173,7 +173,7 @@ All reward values are in the config under `rewards`. As you may notice, several 
 
 | Key                   | Default                    | Credited to                   | Description                                                                                   |
 | --------------------- | -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `agent_collide_wall`  | 0                          | Agent                         | Agent attempts to move into a wall                                                           |
+| `agent_collide_wall`  | 0                          | Agent                         | Agent attempts to move into a wall                                                            |
 | `agent_collide_agent` | 0                          | Agent                         | Agent attempts to move into another agent                                                     |
 | `collect_mission`     | 5.0                        | Agent                         | Agent steps onto a mission tile                                                               |
 | `collect_recon`       | 1.0                        | Agent                         | Agent steps onto a recon tile                                                                 |
@@ -265,6 +265,14 @@ til_environment/
 
 **Resource economy.** Each team has a shared resource pool (`team_resources`) and bomb stockpile (`team_bombs`). Resources accumulate passively every step at a fixed rate (`0.1`), and are also collected by stepping on resource tiles (`0.5`). Whenever `team_resources ≥ 1.5` the surplus auto-converts into bombs.
 
-**Bombs.** A placed bomb counts down for `timer` steps then detonates in a cross-shaped blast of square radius `2` (so 2 + 1 + 2, where 1 is the center where the bomb is place). The blast damages agents, bases, and destroys destructible walls in range. Indestructible walls block the blast.
+**Bombs.** A placed bomb counts down for `timer` steps then detonates in a blast of square radius `2` (so 2 + 1 + 2, where 1 is the center where the bomb is placed). The blast damages agents, bases, and destroys destructible walls in range. Indestructible walls block the blast. The diagram below demonstrates the tiles hit in various cases, with `o` indicating the bomb origin square, `x` indicates tiles hit by the blast, and `-` being indestructible walls.
+
+```
+xxxxx xx-  
+xxxxx xx---
+xxoxx xxoxx
+xxxxx xxxxx
+xxxxx xxxxx
+```
 
 **Observation channels.** The viewcone tensor has 25 channels encoding visibility, wall edges (structural and destructible, per direction), tile types, ally/enemy entities, bomb presence and timers, and HP levels. Once more, see [`observation.py`](til-26-ae/til_environment/observation.py) (`ViewChannel` enum) for the full list.
