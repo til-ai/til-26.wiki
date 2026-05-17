@@ -63,7 +63,13 @@ Here are the flags you need to pass to `gcloud ai models upload`:
 * `--container-ports`: The port on which your server is listening. This is different for each model; check the [Challenge specifications](Challenge-specifications) for the input and output format.
 * `--version-aliases`: `default`
 
-To submit locally, you will likely need to use the same access token you generated earlier to authenticate requests from your local `gcloud` client by writing them to a file and passing in the `--access-token-file your/access/token/file` CLI argument to your `gcloud ai models upload` command.
+To submit locally, you can use service account impersonation:
+```bash
+gcloud config set auth/impersonate_service_account svc-TEAM-ID@til-ai-2026.iam.gserviceaccount.com
+gcloud ai models upload ...
+```
+
+Alternatively, you can use the same access token you generated earlier to authenticate requests from your local `gcloud` client by writing them to a file and passing in the `--access-token-file your/access/token/file` CLI argument to your `gcloud ai models upload` command. 
 
 ## Further reading
 
