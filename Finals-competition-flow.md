@@ -13,9 +13,9 @@ This section gives a detailed explanation of the finals competition flow.
 </details>
 
 ## Timeline
-Prep @ Home (Jun 1 - 9): remote hardware testing, additional model training
-Day 1 @ MBS (Jun 10): in-person testing, Surprise Challenge
-Day 2 @ MBS (Jun 11): Semi-Finals and Finals matches, revealing the winner of the Surprise Challenge
+Prep @ Home (Jun 1 - 9): remote hardware testing, additional model training  
+Day 1 @ MBS (Jun 10): in-person testing, Surprise Challenge  
+Day 2 @ MBS (Jun 11): Semi-Finals and Finals matches, revealing the winner of the Surprise Challenge  
 
 ## Overview
 An individual match of the competition takes place over 3 distinct phases:
