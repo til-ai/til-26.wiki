@@ -18,6 +18,8 @@ Day 1 @ MBS (Jun 10): in-person testing, Surprise Challenge
 Day 2 @ MBS (Jun 11): Semi-Finals and Finals matches, revealing the winner of the Surprise Challenge  
 
 ## Overview
+All of your models will 
+
 An individual match of the competition takes place over 3 distinct phases:
 1. NLP corpus load — each team is given the NLP corpus to load.
 2. Noise — each team noises a chunk of the CV data, which is later given to other participants as missions. No time penalty is applied, but there is a time limit for responses.
@@ -25,13 +27,24 @@ An individual match of the competition takes place over 3 distinct phases:
 
 There are individual time limits for each step within each phase; you can see the details of this by examining the code in `test_competition_server`.
 
+For each match, all of your team's models will be loaded simultaneously on one desktop machine [with the hardware specifications listed here](https://github.com/til-ai/til-26/wiki/Infrastructure#hardware), along with an orchestration server (we call this the "participant server") that will handle routing the calls to individual models on one machine using HTTP requests. We provide a boilerplate participant server and docker compose in [til-26-finals](https://github.com/til-ai/til-26-finals); should this setup not work for you, feel free to change it. You are expected to submit your participant server as a Docker image, see [`til-26-finals` for submission instructions](https://github.com/til-ai/til-26-finals); you are not required to submit a custom docker compose.
+
 ## Scoring details
 Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score.
 
 ## How to submit
-Pull an updated version of `til-26-finals`. Then reference the `README.md` for further instructions.
+Pull an updated version of `til-26-finals`. We provide a utility function for `til` that should work automatically on your instance if you run `til pull-finals`. Otherwise, or if the utility function doesn't work, do the following:
 
-Ensure to run testing both on your local machine and remotely on the competition hardware. Note that we only have one machine and it has very mediocre Wi-Fi, so the testing queue will likely be rather slow. It will also frequently go down as we use it for other things. The real testing will be done on Day 1 at MBS.
+```bash
+git submodule update --init
+cd til-26-finals
+git checkout main
+git pull
+```
+
+Then reference the `README.md` there for further instructions.
+
+Ensure to run testing both on your local machine and remotely on the competition hardware. Note that we only have one machine and it has very mediocre Wi-Fi, so the testing queue will likely be rather slow. It will also frequently go down as we use it for other things, and as we discover the newfangled ways in which experimental infrastructure will inevitably break. The real testing will be done on Day 1 at MBS.
 
 ## FAQs
 This section will be updated as other questions come in. If your question isn't answered, ping `@Tech` on Discord in the `#semifinalist` channel (or your team's channel if you're unsure if it's a private concern).
