@@ -1,0 +1,47 @@
+This section gives a detailed explanation of the finals competition flow.
+
+<details>
+
+<summary><b>Contents</b></summary>
+
+1. [Timeline](#timeline)
+2. [Overview](#overview)
+3. [Scoring details](#scoring-details)
+4. [How to submit](#how-to-submit)
+5. [FAQs](#faqs)
+   1. [Have any of the evals changed?](#have-any-of-the-evals-changed)
+</details>
+
+## Timeline
+Prep @ Home (Jun 1 - 9): remote hardware testing, additional model training
+Day 1 @ MBS (Jun 10): in-person testing, Surprise Challenge
+Day 2 @ MBS (Jun 11): Semi-Finals and Finals matches, revealing the winner of the Surprise Challenge
+
+## Overview
+An individual match of the competition takes place over 3 distinct phases:
+1. NLP corpus load — each team is given the NLP corpus to load.
+2. Noise — each team noises a chunk of the CV data, which is later given to other participants as missions. No time penalty is applied, but there is a time limit for responses.
+3. AE — iteratively running AE and missions concurrently until all 200 steps of the AE game are complete.
+
+There are individual time limits for each step within each phase; you can see the details of this by examining the code in `test_competition_server`.
+
+## Scoring details
+Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score.
+
+## How to submit
+Pull an updated version of `til-26-finals`. Then reference the `README.md` for further instructions.
+
+Ensure to run testing both on your local machine and remotely on the competition hardware. Note that we only have one machine and it has very mediocre Wi-Fi, so the testing queue will likely be rather slow. It will also frequently go down as we use it for other things. The real testing will be done on Day 1 at MBS.
+
+## FAQs
+This section will be updated as other questions come in. If your question isn't answered, ping `@Tech` on Discord in the `#semifinalist` channel (or your team's channel if you're unsure if it's a private concern).
+
+### Have any of the evals changed?
+Slightly. The full changes are documented below:
+* ASR: no change.
+* CV: no change.
+* Noise: no change.
+* NLP: one line change in the tokenizer truncation behaviour. See updated logic in the [test_nlp.py](https://github.com/til-ai/til-26/tree/main/test/test_nlp.py) script.
+* AE: to reduce variance, AE advanced is now seeded and some sources of non-determinism were removed. We may end up changing the models deployed to the AE eval as well, so teams can get a better sense of how their AE system performs against other models rather than the existing BenBots™.
+
+Remember that these evals are no longer relevant to your scoring at all, as the leaderboard is frozen. They are just potential indications of how your model may fare on non-training data. You will need other ways of evaluating your model performance.

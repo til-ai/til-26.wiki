@@ -30,6 +30,9 @@ If you're just getting started, your first step is [Getting started](Getting-sta
 * [Infrastructure](Infrastructure)
 * [Blog](Blog)
 
+**Finals**
+* [Finals competition flow](Finals-competition-flow)
+
 ## Links
 
 * Use the template repo, [til-ai/til-26](https://github.com/til-ai/til-26), as a starting point for your code.

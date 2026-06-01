@@ -15,3 +15,6 @@
 * [Pro tips](Pro-tips)
 * [Infrastructure](Infrastructure)
 * [Blog](Blog)
+
+**Finals**
+* [Finals competition flow](Finals-competition-flow)
