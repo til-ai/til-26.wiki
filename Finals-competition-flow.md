@@ -18,8 +18,6 @@ Day 1 @ MBS (Jun 10): in-person testing, Surprise Challenge
 Day 2 @ MBS (Jun 11): Semi-Finals and Finals matches, revealing the winner of the Surprise Challenge  
 
 ## Overview
-All of your models will 
-
 An individual match of the competition takes place over 3 distinct phases:
 1. NLP corpus load — each team is given the NLP corpus to load.
 2. Noise — each team noises a chunk of the CV data, which is later given to other participants as missions. No time penalty is applied, but there is a time limit for responses.
@@ -27,7 +25,7 @@ An individual match of the competition takes place over 3 distinct phases:
 
 There are individual time limits for each step within each phase; you can see the details of this by examining the code in `test_competition_server`.
 
-For each match, all of your team's models will be loaded simultaneously on one desktop machine [with the hardware specifications listed here](https://github.com/til-ai/til-26/wiki/Infrastructure#hardware), along with an orchestration server (we call this the "participant server") that will handle routing the calls to individual models on one machine using HTTP requests. We provide a boilerplate participant server and docker compose in [til-26-finals](https://github.com/til-ai/til-26-finals); should this setup not work for you, feel free to change it. You are expected to submit your participant server as a Docker image, see [`til-26-finals` for submission instructions](https://github.com/til-ai/til-26-finals); you are not required to submit a custom docker compose.
+For each match, all of your team's containers (and thus, models) will be loaded simultaneously on one desktop machine [with the hardware specifications listed here](https://github.com/til-ai/til-26/wiki/Infrastructure#hardware), along with a container for your orchestration server (we call this the "participant server") that will handle routing the calls to individual models on one machine using HTTP request. Your participant server will also be responsible for responding to the competition server, which runs the AE environment and handles task evaluation. We provide a boilerplate participant server and docker compose in [til-26-finals](https://github.com/til-ai/til-26-finals); should this setup not work for you, feel free to change it. You are expected to submit your participant server as a Docker image, see [`til-26-finals` for submission instructions](https://github.com/til-ai/til-26-finals); you are not required to submit a custom docker compose.
 
 ## Scoring details
 Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score.
