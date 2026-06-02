@@ -23,12 +23,19 @@ An individual match of the competition takes place over 3 distinct phases:
 2. Noise — each team noises a chunk of the CV data, which is later given to other participants as missions. No time penalty is applied, but there is a time limit for responses.
 3. AE — iteratively running AE and missions concurrently until all 200 steps of the AE game are complete.
 
-There are individual time limits for each step within each phase; you can see the details of this by examining the code in `test_competition_server`.
+There are individual time limits for each step within each phase; you can see the details of this by examining the code in [`test_competition_server`](https://github.com/til-ai/til-26-finals/blob/main/test_competition_server/src/constants.py).
+
+| Phase | Task            | Time limit         | Score limit |
+| ----- | --------------- | ------------------ | ----------- |
+| 1     | NLP corpus load | 60s                | -           |
+| 2     | Noise           | 10s per batch of 4 | -           |
+| 3     | ASR, CV, NLP    | 10s per batch of 4 | 5s          |
+| 3     | AE              | 2s                 | -           |
 
 For each match, all of your team's containers (and thus, models) will be loaded simultaneously on one desktop machine [with the hardware specifications listed here](https://github.com/til-ai/til-26/wiki/Infrastructure#hardware), along with a container for your orchestration server (we call this the "participant server") that will handle routing the calls to individual models on one machine using HTTP request. Your participant server will also be responsible for responding to the competition server, which runs the AE environment and handles task evaluation. We provide a boilerplate participant server and docker compose in [til-26-finals](https://github.com/til-ai/til-26-finals); should this setup not work for you, feel free to change it. You are expected to submit your participant server as a Docker image, see [`til-26-finals` for submission instructions](https://github.com/til-ai/til-26-finals); you are not required to submit a custom docker compose.
 
 ## Scoring details
-Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score.
+Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score. As in the qualifiers, they are weighted 75% accuracy 25% speed. For each individual batch of 4, the timeout is 10s, and the maximum time for scoring purposes is 5s; that is, if you take 5s or more to return a batch of 4, your speed score will be 0.
 
 ## How to submit
 Pull an updated version of `til-26-finals`. We provide a utility function for `til` that should work automatically on your instance if you run `til pull-finals`. Otherwise, or if the utility function doesn't work, do the following:
