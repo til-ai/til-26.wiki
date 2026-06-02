@@ -37,6 +37,8 @@ For each match, all of your team's containers (and thus, models) will be loaded 
 ## Scoring details
 Scores for individual missions are averaged across each task to get an overall % value, and applied as a multiplier to your AE score. As in the qualifiers, they are weighted 75% accuracy 25% speed. For each individual batch of 4, the timeout is 10s, and the maximum time for scoring purposes is 5s; that is, if you take 5s or more to return a batch of 4, your speed score will be 0.
 
+As an example, if you scored 400 in the AE challenge and achieved a mean mission multiplier of 75%, your final score for the purposes of the challenge would be 300.
+
 ## How to submit
 Pull an updated version of `til-26-finals`. We provide a utility function for `til` that should work automatically on your instance if you run `til pull-finals`. Otherwise, or if the utility function doesn't work, do the following:
 
